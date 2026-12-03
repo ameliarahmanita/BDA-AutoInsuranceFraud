@@ -1,0 +1,15 @@
+                                                   The Jenner System              05:12 Thursday, December 3, 2026     1
+
+                                                       I_
+                                                     Fraud     P_Fraud    P_Fraud     _leaf_
+                                                     Found_     Found      Found       id_
+                                           Policy    17134_      No_        Yes_     _17134_
+                           Obs    Month    Number      2       17134_2    17134_2       2
+
+                            1      Dec       1001     Yes      0.00000    1.00000       2
+                            2      Oct      15500     No       0.87901    0.12099       5
+                            3      Aug      20000     No       0.87901    0.12099       5
+                            4      Nov        300     Yes      0.00000    1.00000       2
+                            5      Mar      14500     No       0.99466    0.00534       3
+                            6      Sep      14000     Yes      0.00000    1.00000       2
+
