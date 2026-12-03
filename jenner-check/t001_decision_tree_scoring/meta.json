@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_decision_tree_scoring",
+  "source_file": "Decision tree - FraudFound.sas",
+  "source_blob_sha": "50792ff38dd5b345710301ce091e763c1289eed3",
+  "source_commit": "20e0efc63ffc13dc58de05075321e3cf03d70922",
+  "notes": "SAS Viya generated scoring code, inlined unmodified into a DATA step reading a 6-row mock dataset (mock data inline via datalines) with matching variable names; PROC PRINT added to show scores."
+}

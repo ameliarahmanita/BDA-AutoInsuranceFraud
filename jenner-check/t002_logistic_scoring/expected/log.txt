@@ -1,0 +1,484 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          /*---------------------------------------------------------
+4            The options statement below should be placed
+5            before the data step when submitting this code.
+6          ---------------------------------------------------------*/
+7          options VALIDMEMNAME=EXTEND VALIDVARNAME=ANY;
+NOTE: Option VALIDMEMNAME changed to EXTEND.
+NOTE: Option VALIDVARNAME changed to ANY.
+8
+9          data mock;
+10            infile datalines dlm='|' dsd truncover;
+11            input BasePolicy :$20. PolicyType :$20. VehicleCategory :$20. Fault :$20. VehiclePrice :$20. PastNumberOfClaims :$20. Make :$20. Month :$20. AgeOfVehicle :$20. AgeOfPolicyHolder :$20. NumberOfSuppliments :$20. AccidentArea :$20. MonthClaimed :$20. Sex :$20. DayOfWeek :$20. DayOfWeekClaimed :$20. WeekOfMonthClaimed PolicyNumber RepNumber Year;
+12         datalines;
+19         ;
+20
+NOTE: DATA WORK.MOCK
+
+NOTE: Processing inline DATALINES (6 lines)
+
+NOTE: The data set WORK.MOCK has 6 observations and 20 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+21         data scored;
+22            set mock;
+23         /*------------------------------------------
+24            Generated SAS Scoring Code
+25              Date             : 13Oct2022:19:05:48
+26              Locale           : en_US
+27              Model Type       : Logistic Regression
+28              Interval variable: WeekOfMonthClaimed
+29              Interval variable: PolicyNumber
+30              Interval variable: RepNumber
+31              Interval variable: Year
+32              Class variable   : BasePolicy
+33              Class variable   : PolicyType
+34              Class variable   : VehicleCategory
+35              Class variable   : Fault
+36              Class variable   : VehiclePrice
+37              Class variable   : PastNumberOfClaims
+38              Class variable   : Make
+39              Class variable   : Month
+40              Class variable   : AgeOfVehicle
+41              Class variable   : AgeOfPolicyHolder
+42              Class variable   : NumberOfSuppliments
+43              Class variable   : AccidentArea
+44              Class variable   : MonthClaimed
+45              Class variable   : Sex
+46              Class variable   : DayOfWeek
+47              Class variable   : DayOfWeekClaimed
+48              Class variable   : FraudFound
+49              Response variable: FraudFound
+50              Distribution     : Binary
+51              Link Function    : Logit
+52              ------------------------------------------*/
+53            /*---------------------------------------------------------
+54              Generated SAS Scoring Code
+55              Date: 13Oct2022:19:05:48
+56              -------------------------------------------------------*/
+57
+58            /*---------------------------------------------------------
+59            Defining temporary arrays and variables
+60              -------------------------------------------------------*/
+61            drop _badval_ _linp_ _temp_ _i_ _j_;
+62            _badval_ = 0;
+63            _linp_   = 0;
+64            _temp_   = 0;
+65            _i_      = 0;
+66            _j_      = 0;
+67            drop MACLOGBIG;
+68            MACLOGBIG= 7.0978271289338392e+02;
+69
+70            array _xrow_15019_0_{110} _temporary_;
+71            array _beta_15019_0_{110} _temporary_ (    2980.21920903895
+72                    5.58277703155722
+73                    4.33955437425271
+74                                   0
+75                    0.46184207562515
+76                     2.4736719550586
+77                    3.30072802861595
+78                    -2.8584716429538
+79                     2.7421447852858
+80                                   0
+81                                   0
+82                                   0
+83                                   0
+84                                   0
+85                                   0
+86                    3.53909482780207
+87                                   0
+88                   -0.48313970334202
+89                   -1.37677800548741
+90                    -0.2863387121575
+91                    1.20649943503934
+92                   -0.38121855623726
+93                                   0
+94                   -0.83201952572159
+95                   -0.97731295034166
+96                    0.35200261631808
+97                                   0
+98                   -0.94905995825411
+99                    8.72206604034599
+100                  -0.80051056780477
+101                  -2.55228793714737
+102                  -1.50549607433766
+103                  -0.92993223470411
+104                   4.00509261051617
+105                  -0.88894175365699
+106                  -22.5211422080673
+107                   4.10398258516738
+108                  -43.1035252243122
+109                  -0.34799680163905
+110                   2.63767320610715
+111                   -2.9415710304751
+112                  -0.64537695586964
+113                                  0
+114                  -1.46239796879543
+115                  -0.61630677035993
+116                  -2.02342063349084
+117                   1.55165336510357
+118                  -3.33224602479073
+119                   0.54724752353786
+120                   2.04045316717792
+121                  -2.73884363757635
+122                   0.01764157947478
+123                   0.78633590089672
+124                   0.56507622632904
+125                                  0
+126                  -7.35222693468728
+127                   11.5713680387195
+128                   8.28721432416246
+129                   9.79163112879303
+130                   9.67999951391441
+131                   8.69381712458268
+132                   8.32359286678321
+133                                  0
+134                   8.77028419333728
+135                   3.33730649844701
+136                   3.40996580807725
+137                   0.49253232144654
+138                   -0.1918897817989
+139                   0.11192978937691
+140                   0.74217728650232
+141                   0.15861948708163
+142                                  0
+143                   0.00743624576475
+144                  -0.79404706924507
+145                  -0.43005947704475
+146                                  0
+147                  -0.48542974293815
+148                                  0
+149                  -5.64756902423816
+150                   -0.7143399037476
+151                  -0.98119484574996
+152                    -3.591511486283
+153                  -9.47602644946206
+154                  -2.47029844925777
+155                  -4.57811222658945
+156                  -4.30858919749563
+157                  -4.76454721608323
+158                  -1.55999147364878
+159                   0.25348318311748
+160                                  0
+161                  -0.15581482120289
+162                                  0
+163                  -0.32699616843892
+164                     0.174039640428
+165                  -0.71273286353388
+166                  -0.61272369046196
+167                   0.59855924287233
+168                   0.11664355854199
+169                                  0
+170                   0.56774968001955
+171                   0.08810233965709
+172                   4.48785891387336
+173                   5.58662371205148
+174                   0.30597693666698
+175                   0.15522902458547
+176                                  0
+177                   0.55081478019962
+178                  -0.00438683422402
+179                  -0.04618222142969
+180                  -1.47020175079763);
+181
+182           length _AccidentArea_ $5; drop _AccidentArea_;
+183           _AccidentArea_ = left(trim(put(AccidentArea,$5.)));
+184           length _MonthClaimed_ $3; drop _MonthClaimed_;
+185           _MonthClaimed_ = left(trim(put(MonthClaimed,$3.)));
+186           length _Sex_ $6; drop _Sex_;
+187           _Sex_ = left(trim(put(Sex,$6.)));
+188           length _Month_ $3; drop _Month_;
+189           _Month_ = left(trim(put(Month,$3.)));
+190           length _AgeOfPolicyHolder_ $8; drop _AgeOfPolicyHolder_;
+191           _AgeOfPolicyHolder_ = left(trim(put(AgeOfPolicyHolder,$8.)));
+192           length _NumberOfSuppliments_ $11; drop _NumberOfSuppliments_;
+193           _NumberOfSuppliments_ = left(trim(put(NumberOfSuppliments,$11.)));
+194           length _BasePolicy_ $10; drop _BasePolicy_;
+195           _BasePolicy_ = left(trim(put(BasePolicy,$10.)));
+196           length _VehiclePrice_ $16; drop _VehiclePrice_;
+197           _VehiclePrice_ = left(trim(put(VehiclePrice,$16.)));
+198           length _DayOfWeek_ $9; drop _DayOfWeek_;
+199           _DayOfWeek_ = left(trim(put(DayOfWeek,$9.)));
+200           length _VehicleCategory_ $7; drop _VehicleCategory_;
+201           _VehicleCategory_ = left(trim(put(VehicleCategory,$7.)));
+202           length _AgeOfVehicle_ $11; drop _AgeOfVehicle_;
+203           _AgeOfVehicle_ = left(trim(put(AgeOfVehicle,$11.)));
+204           length _PolicyType_ $20; drop _PolicyType_;
+205           _PolicyType_ = left(trim(put(PolicyType,$20.)));
+206           length _DayOfWeekClaimed_ $9; drop _DayOfWeekClaimed_;
+207           _DayOfWeekClaimed_ = left(trim(put(DayOfWeekClaimed,$9.)));
+208           length _Fault_ $13; drop _Fault_;
+209           _Fault_ = left(trim(put(Fault,$13.)));
+210           length _PastNumberOfClaims_ $11; drop _PastNumberOfClaims_;
+211           _PastNumberOfClaims_ = left(trim(put(PastNumberOfClaims,$11.)));
+212           length _Make_ $9; drop _Make_;
+213           _Make_ = left(trim(put(Make,$9.)));
+214           /*------------------------------------------*/
+215           /*Missing values in model variables result  */
+216           /*in missing values for the prediction.     */
+217           if missing(RepNumber)
+218              or missing(PolicyNumber)
+219              or missing(Year)
+220              or missing(WeekOfMonthClaimed)
+221              then do;
+222                 _badval_ = 1;
+223                 goto skip_15019_0;
+224           end;
+225           /*------------------------------------------*/
+226
+227           do _i_=1 to 110; _xrow_15019_0_{_i_} = 0; end;
+228
+229           _xrow_15019_0_[1] = 1;
+230
+231           _temp_ = 1;
+232           select (_BasePolicy_);
+233              when ('All Perils') _xrow_15019_0_[2] = _temp_;
+234              when ('Collision') _xrow_15019_0_[3] = _temp_;
+235              when ('Liability') _xrow_15019_0_[4] = _temp_;
+236              otherwise do; _badval_ = 1; goto skip_15019_0; end;
+237           end;
+238
+239           _temp_ = 1;
+240           select (_PolicyType_);
+241              when ('Sedan - All Perils') _xrow_15019_0_[5] = _temp_;
+242              when ('Sedan - Collision') _xrow_15019_0_[6] = _temp_;
+243              when ('Sedan - Liability') _xrow_15019_0_[7] = _temp_;
+244              when ('Sport - All Perils') _xrow_15019_0_[8] = _temp_;
+245              when ('Sport - Collision') _xrow_15019_0_[9] = _temp_;
+246              when ('Utility - All Perils') _xrow_15019_0_[10] = _temp_;
+247              when ('Utility - Collision') _xrow_15019_0_[11] = _temp_;
+248              when ('Utility - Liability') _xrow_15019_0_[12] = _temp_;
+249              otherwise do; _badval_ = 1; goto skip_15019_0; end;
+250           end;
+251
+252           _temp_ = 1;
+253           select (_VehicleCategory_);
+254              when ('Sedan') _xrow_15019_0_[13] = _temp_;
+255              when ('Sport') _xrow_15019_0_[14] = _temp_;
+256              when ('Utility') _xrow_15019_0_[15] = _temp_;
+257              otherwise do; _badval_ = 1; goto skip_15019_0; end;
+258           end;
+259
+260           _temp_ = 1;
+261           select (_Fault_);
+262              when ('Policy Holder') _xrow_15019_0_[16] = _temp_;
+263              when ('Third Party') _xrow_15019_0_[17] = _temp_;
+264              otherwise do; _badval_ = 1; goto skip_15019_0; end;
+265           end;
+266
+267           _temp_ = 1;
+268           select (_VehiclePrice_);
+269              when ('20,000 to 29,000') _xrow_15019_0_[18] = _temp_;
+270              when ('30,000 to 39,000') _xrow_15019_0_[19] = _temp_;
+271              when ('40,000 to 59,000') _xrow_15019_0_[20] = _temp_;
+272              when ('60,000 to 69,000') _xrow_15019_0_[21] = _temp_;
+273              when ('less than 20,000') _xrow_15019_0_[22] = _temp_;
+274              when ('more than 69,000') _xrow_15019_0_[23] = _temp_;
+275              otherwise do; _badval_ = 1; goto skip_15019_0; end;
+276           end;
+277
+278           _temp_ = 1;
+279           select (_PastNumberOfClaims_);
+280              when ('1') _xrow_15019_0_[24] = _temp_;
+281              when ('2 to 4') _xrow_15019_0_[25] = _temp_;
+282              when ('more than 4') _xrow_15019_0_[26] = _temp_;
+283              when ('none') _xrow_15019_0_[27] = _temp_;
+284              otherwise do; _badval_ = 1; goto skip_15019_0; end;
+285           end;
+286
+287           _temp_ = 1;
+288           select (_Make_);
+289              when ('Accura') _xrow_15019_0_[28] = _temp_;
+290              when ('BMW') _xrow_15019_0_[29] = _temp_;
+291              when ('Chevrolet') _xrow_15019_0_[30] = _temp_;
+292              when ('Dodge') _xrow_15019_0_[31] = _temp_;
+293              when ('Ford') _xrow_15019_0_[32] = _temp_;
+294              when ('Honda') _xrow_15019_0_[33] = _temp_;
+295              when ('Jaguar') _xrow_15019_0_[34] = _temp_;
+296              when ('Mazda') _xrow_15019_0_[35] = _temp_;
+297              when ('Mecedes') _xrow_15019_0_[36] = _temp_;
+298              when ('Mercury') _xrow_15019_0_[37] = _temp_;
+299              when ('Nisson') _xrow_15019_0_[38] = _temp_;
+300              when ('Pontiac') _xrow_15019_0_[39] = _temp_;
+301              when ('Saab') _xrow_15019_0_[40] = _temp_;
+302              when ('Saturn') _xrow_15019_0_[41] = _temp_;
+303              when ('Toyota') _xrow_15019_0_[42] = _temp_;
+304              when ('VW') _xrow_15019_0_[43] = _temp_;
+305              otherwise do; _badval_ = 1; goto skip_15019_0; end;
+306           end;
+307
+308           _temp_ = 1;
+309           select (_Month_);
+310              when ('Apr') _xrow_15019_0_[44] = _temp_;
+311              when ('Aug') _xrow_15019_0_[45] = _temp_;
+312              when ('Dec') _xrow_15019_0_[46] = _temp_;
+313              when ('Feb') _xrow_15019_0_[47] = _temp_;
+314              when ('Jan') _xrow_15019_0_[48] = _temp_;
+315              when ('Jul') _xrow_15019_0_[49] = _temp_;
+316              when ('Jun') _xrow_15019_0_[50] = _temp_;
+317              when ('Mar') _xrow_15019_0_[51] = _temp_;
+318              when ('May') _xrow_15019_0_[52] = _temp_;
+319              when ('Nov') _xrow_15019_0_[53] = _temp_;
+320              when ('Oct') _xrow_15019_0_[54] = _temp_;
+321              when ('Sep') _xrow_15019_0_[55] = _temp_;
+322              otherwise do; _badval_ = 1; goto skip_15019_0; end;
+323           end;
+324
+325           _temp_ = 1;
+326           select (_AgeOfVehicle_);
+327              when ('2 years') _xrow_15019_0_[56] = _temp_;
+328              when ('3 years') _xrow_15019_0_[57] = _temp_;
+329              when ('4 years') _xrow_15019_0_[58] = _temp_;
+330              when ('5 years') _xrow_15019_0_[59] = _temp_;
+331              when ('6 years') _xrow_15019_0_[60] = _temp_;
+332              when ('7 years') _xrow_15019_0_[61] = _temp_;
+333              when ('more than 7') _xrow_15019_0_[62] = _temp_;
+334              when ('new') _xrow_15019_0_[63] = _temp_;
+335
+336              otherwise do; _badval_ = 1; goto skip_15019_0; end;
+337           end;
+338
+339           _temp_ = 1;
+340           select (_AgeOfPolicyHolder_);
+341              when ('16 to 17') _xrow_15019_0_[64] = _temp_;
+342              when ('18 to 20') _xrow_15019_0_[65] = _temp_;
+343              when ('21 to 25') _xrow_15019_0_[66] = _temp_;
+344              when ('26 to 30') _xrow_15019_0_[67] = _temp_;
+345              when ('31 to 35') _xrow_15019_0_[68] = _temp_;
+346              when ('36 to 40') _xrow_15019_0_[69] = _temp_;
+347              when ('41 to 50') _xrow_15019_0_[70] = _temp_;
+348              when ('51 to 65') _xrow_15019_0_[71] = _temp_;
+349              when ('over 65') _xrow_15019_0_[72] = _temp_;
+350              otherwise do; _badval_ = 1; goto skip_15019_0; end;
+351           end;
+352
+353           _temp_ = 1;
+354           select (_NumberOfSuppliments_);
+355              when ('1 to 2') _xrow_15019_0_[73] = _temp_;
+356              when ('3 to 5') _xrow_15019_0_[74] = _temp_;
+357              when ('more than 5') _xrow_15019_0_[75] = _temp_;
+358              when ('none') _xrow_15019_0_[76] = _temp_;
+359              otherwise do; _badval_ = 1; goto skip_15019_0; end;
+360           end;
+361
+362           _temp_ = 1;
+363           select (_AccidentArea_);
+364              when ('Rural') _xrow_15019_0_[77] = _temp_;
+365              when ('Urban') _xrow_15019_0_[78] = _temp_;
+366              otherwise do; _badval_ = 1; goto skip_15019_0; end;
+367           end;
+368
+369           _temp_ = 1;
+370           select (_MonthClaimed_);
+371              when ('Apr') _xrow_15019_0_[79] = _temp_;
+372              when ('Aug') _xrow_15019_0_[80] = _temp_;
+373              when ('Dec') _xrow_15019_0_[81] = _temp_;
+374              when ('Feb') _xrow_15019_0_[82] = _temp_;
+375              when ('Jan') _xrow_15019_0_[83] = _temp_;
+376              when ('Jul') _xrow_15019_0_[84] = _temp_;
+377              when ('Jun') _xrow_15019_0_[85] = _temp_;
+378              when ('Mar') _xrow_15019_0_[86] = _temp_;
+379              when ('May') _xrow_15019_0_[87] = _temp_;
+380              when ('Nov') _xrow_15019_0_[88] = _temp_;
+381              when ('Oct') _xrow_15019_0_[89] = _temp_;
+382              when ('Sep') _xrow_15019_0_[90] = _temp_;
+383              otherwise do; _badval_ = 1; goto skip_15019_0; end;
+384           end;
+385
+386           _temp_ = 1;
+387           select (_Sex_);
+388              when ('Female') _xrow_15019_0_[91] = _temp_;
+389              when ('Male') _xrow_15019_0_[92] = _temp_;
+390              otherwise do; _badval_ = 1; goto skip_15019_0; end;
+391           end;
+392
+393           _temp_ = 1;
+394           select (_DayOfWeek_);
+395              when ('Friday') _xrow_15019_0_[93] = _temp_;
+396              when ('Monday') _xrow_15019_0_[94] = _temp_;
+397              when ('Saturday') _xrow_15019_0_[95] = _temp_;
+398              when ('Sunday') _xrow_15019_0_[96] = _temp_;
+399              when ('Thursday') _xrow_15019_0_[97] = _temp_;
+400              when ('Tuesday') _xrow_15019_0_[98] = _temp_;
+401              when ('Wednesday') _xrow_15019_0_[99] = _temp_;
+402              otherwise do; _badval_ = 1; goto skip_15019_0; end;
+403           end;
+404
+405           _temp_ = 1;
+406           select (_DayOfWeekClaimed_);
+407              when ('Friday') _xrow_15019_0_[100] = _temp_;
+408              when ('Monday') _xrow_15019_0_[101] = _temp_;
+409              when ('Saturday') _xrow_15019_0_[102] = _temp_;
+410              when ('Sunday') _xrow_15019_0_[103] = _temp_;
+411              when ('Thursday') _xrow_15019_0_[104] = _temp_;
+412              when ('Tuesday') _xrow_15019_0_[105] = _temp_;
+413              when ('Wednesday') _xrow_15019_0_[106] = _temp_;
+414              otherwise do; _badval_ = 1; goto skip_15019_0; end;
+415           end;
+416
+417           _xrow_15019_0_[107] = WeekOfMonthClaimed;
+418
+419           _xrow_15019_0_[108] = PolicyNumber;
+420
+421           _xrow_15019_0_[109] = RepNumber;
+422
+423           _xrow_15019_0_[110] = Year;
+424
+425           do _i_=1 to 110;
+426              _linp_ + _xrow_15019_0_{_i_} * _beta_15019_0_{_i_};
+427           end;
+428
+429           skip_15019_0:
+430           length I_FraudFound $3;
+431           label I_FraudFound = 'Into: FraudFound';
+432           array _levels_15019_{2} $ 3 _TEMPORARY_ ('Yes'
+433           ,'No'
+434           );
+435           label P_FraudFoundYes = 'Predicted: FraudFound=Yes';
+436           if (_badval_ eq 0) and not missing(_linp_) then do;
+437              if (_linp_ > 0) then do;
+438                 P_FraudFoundYes = 1 / (1+exp(-_linp_));
+439              end; else do;
+440                 P_FraudFoundYes = exp(_linp_) / (1+exp(_linp_));
+441              end;
+442              P_FraudFoundNo = 1 - P_FraudFoundYes;
+443              if P_FraudFoundYes >= 0.5                  then do;
+444                 I_FraudFound = _levels_15019_{1};
+445              end; else do;
+446                 I_FraudFound = _levels_15019_{2};
+447              end;
+448           end; else do;
+449              _linp_ = .;
+450              P_FraudFoundYes = .;
+451              P_FraudFoundNo = .;
+452              I_FraudFound = ' ';
+453           end;
+454           /*------------------------------------------*/
+455           /*_VA_DROP*/ drop 'I_FraudFound'n 'P_FraudFoundYes'n 'P_FraudFoundNo'n;
+456        length 'I_FraudFound_15019'n $3;
+457              'I_FraudFound_15019'n='I_FraudFound'n;
+458        'P_FraudFoundYes_15019'n='P_FraudFoundYes'n;
+459        'P_FraudFoundNo_15019'n='P_FraudFoundNo'n;
+460           /*------------------------------------------*/
+461        run;
+NOTE: DATA WORK.SCORED
+
+
+NOTE: There were 6 observations read from the data set WORK.MOCK.
+NOTE: The data set WORK.SCORED has 6 observations and 23 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+462
+463        proc print data=scored(keep=PolicyNumber RepNumber 'I_FraudFound_15019'n 'P_FraudFoundYes_15019'n); run;
+NOTE: PROC PRINT data=WORK.SCORED
+
+NOTE: PROC PRINT completed: 6 observations printed, 4 variables
+
+NOTE: There were 6 observations read from the data set WORK.SCORED.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds

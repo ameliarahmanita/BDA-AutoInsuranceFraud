@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_logistic_scoring",
+  "source_file": "Logistic regression - FraudFound.sas",
+  "source_blob_sha": "056008035b25fb1c54a0bb259c57444d51741a87",
+  "source_commit": "20e0efc63ffc13dc58de05075321e3cf03d70922",
+  "notes": "SAS Viya generated scoring code, inlined unmodified into a DATA step reading a 6-row mock dataset (mock data inline via datalines) with matching variable names; PROC PRINT added to show scores."
+}

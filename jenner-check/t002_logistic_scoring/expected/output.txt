@@ -1,0 +1,14 @@
+                                                   The Jenner System              05:12 Thursday, December 3, 2026     1
+
+                                                                I_
+                                                              Fraud
+                                          Policy      Rep     Found_    P_FraudFound
+                                   Obs    Number    Number    15019       Yes_15019
+
+                                    1       1001       5       Yes                 1
+                                    2      15500       9       No       0.0059960385
+                                    3      20000      12       No       3.991031E-15
+                                    4        300       3       Yes                 1
+                                    5      14500       7       No        7.061357E-9
+                                    6      14000       1       Yes      0.8546319808
+
